@@ -1,4 +1,4 @@
-# Arya's Petals (Arya Blooms) — Full-Stack Application
+# Arya's Petals (Arya Blooms) - Full-Stack Application
 
 *Handmade blooms, made to last.*
 
@@ -10,9 +10,9 @@ A production-ready, full-stack web application monorepo for **Arya's Petals** ha
 
 The system is separated into three independent modules:
 
-1. **Customer Website** (`client/`) — React + Vite + Tailwind CSS + Framer Motion + Lucide React (`http://localhost:5173`)
-2. **Admin Panel** (`admin/`) — React + Vite + Tailwind CSS + Axios (`http://localhost:5174`)
-3. **Backend REST API** (`server/`) — Node.js + Express + MongoDB Atlas + Cloudinary SDK + JWT (`http://localhost:5000`)
+1. **Customer Website** (`client/`) - React + Vite + Tailwind CSS + Framer Motion + Lucide React (`http://localhost:5173`)
+2. **Admin Panel** (`admin/`) - React + Vite + Tailwind CSS + Axios (`http://localhost:5174`)
+3. **Backend REST API** (`server/`) - Node.js + Express + MongoDB Atlas + Cloudinary SDK + JWT (`http://localhost:5000`)
 
 ---
 
@@ -126,21 +126,21 @@ npm run create-admin
 
 Start each server in separate terminal windows:
 
-### Terminal 1 — Backend API
+### Terminal 1 - Backend API
 ```bash
 cd server
 npm run dev
 # Running on http://localhost:5000
 ```
 
-### Terminal 2 — Customer Website
+### Terminal 2 - Customer Website
 ```bash
 cd client
 npm run dev
 # Running on http://localhost:5173
 ```
 
-### Terminal 3 — Admin Panel
+### Terminal 3 - Admin Panel
 ```bash
 cd admin
 npm run dev
