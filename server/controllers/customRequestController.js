@@ -1,4 +1,5 @@
 const CustomRequest = require('../models/CustomRequest');
+const { notifyAdminCustomRequest } = require('../utils/notifyAdmin');
 
 // POST /api/custom-requests (Customer)
 const createCustomRequest = async (req, res, next) => {
@@ -19,6 +20,11 @@ const createCustomRequest = async (req, res, next) => {
       description: description || '',
       referenceImages: Array.isArray(referenceImages) ? referenceImages : [],
       status: 'New'
+    });
+
+    // Notify admin via Gmail and WhatsApp in the background
+    notifyAdminCustomRequest(customReq).catch((err) => {
+      console.error('[NotifyAdmin] Unexpected error:', err);
     });
 
     res.status(201).json({

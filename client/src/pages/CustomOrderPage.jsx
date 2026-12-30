@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { Sparkles, HeartHandshake, CheckCircle2, Send, Palette, Calendar } from 'lucide-react';
@@ -48,6 +49,20 @@ export default function CustomOrderPage() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const buildWhatsAppUrl = (req) => {
+    const message = [
+      `Hi Arya's Petals! I just submitted a custom bouquet request:`,
+      `Name: ${req.name}`,
+      `Phone: ${req.phone}`,
+      `Email: ${req.email}`,
+      `Occasion: ${req.occasion}`,
+      `Budget: ₹${req.budget?.toLocaleString('en-IN')}`,
+      `Colors: ${req.preferredColors?.join(', ') || 'Not specified'}`,
+      `Details: ${req.description || 'N/A'}`
+    ].join('\n');
+    return `https://wa.me/919404408171?text=${encodeURIComponent(message)}`;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.phone || !formData.email) {
@@ -71,6 +86,7 @@ export default function CustomOrderPage() {
 
       if (res.success) {
         setSubmittedRequest(res.customRequest);
+        window.open(buildWhatsAppUrl(res.customRequest), '_blank', 'noopener,noreferrer');
       }
     } catch (err) {
       console.error('[Custom Request Error]:', err);
@@ -132,12 +148,31 @@ export default function CustomOrderPage() {
                   </div>
                 </div>
 
-                <button
-                  onClick={() => setSubmittedRequest(null)}
-                  className="mt-6 px-8 py-3 rounded-full bg-charcoal-900 text-white font-semibold text-xs uppercase tracking-wider hover:bg-blush-400 transition-colors"
-                >
-                  Submit Another Custom Request
-                </button>
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
+                  <a
+                    href={buildWhatsAppUrl(submittedRequest)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-8 py-3 rounded-full bg-green-600 text-white font-semibold text-xs uppercase tracking-wider hover:bg-green-700 transition-colors"
+                  >
+                    Send Details on WhatsApp
+                  </a>
+                  <button
+                    onClick={() => setSubmittedRequest(null)}
+                    className="px-8 py-3 rounded-full bg-charcoal-900 text-white font-semibold text-xs uppercase tracking-wider hover:bg-blush-400 transition-colors"
+                  >
+                    Submit Another Custom Request
+                  </button>
+                </div>
+
+                <div className="pt-2">
+                  <Link
+                    to="/track-order"
+                    className="text-xs font-medium text-sage-500 hover:text-blush-500 underline underline-offset-4 transition-colors"
+                  >
+                    Track your order status anytime →
+                  </Link>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">

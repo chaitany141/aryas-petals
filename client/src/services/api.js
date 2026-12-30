@@ -39,6 +39,11 @@ export const createOrder = async (orderData) => {
   return response.data;
 };
 
+export const trackOrdersByPhone = async (phone) => {
+  const response = await api.get('/orders/track', { params: { phone } });
+  return response.data;
+};
+
 export const createCustomRequest = async (requestData) => {
   const response = await api.post('/custom-requests', requestData);
   return response.data;

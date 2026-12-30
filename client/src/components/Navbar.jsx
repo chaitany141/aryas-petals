@@ -20,6 +20,7 @@ export default function Navbar({ onOpenCart }) {
     { name: 'Home', path: '/' },
     { name: 'Our Blooms', path: '/products' },
     { name: 'Custom Order', path: '/custom-order' },
+    { name: 'Track Order', path: '/track-order' },
     { name: 'About Arya', path: '/#about' }
   ];
 

@@ -1,5 +1,6 @@
 const Order = require('../models/Order');
 const Product = require('../models/Product');
+const CustomRequest = require('../models/CustomRequest');
 
 // POST /api/orders (Customer)
 const createOrder = async (req, res, next) => {
@@ -40,6 +41,41 @@ const createOrder = async (req, res, next) => {
       success: true,
       message: 'Order placed successfully! We will contact you soon.',
       order
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// GET /api/orders/track?phone=... (Public - Customer)
+const trackOrdersByPhone = async (req, res, next) => {
+  try {
+    const rawPhone = (req.query.phone || '').trim();
+    const digits = rawPhone.replace(/\D/g, '');
+
+    if (digits.length < 10) {
+      return res.status(400).json({
+        success: false,
+        message: 'Please enter a valid 10-digit mobile number.'
+      });
+    }
+
+    const last10 = digits.slice(-10);
+    const phoneRegex = new RegExp(`${last10.split('').join('[\\s\\-()]*')}$`);
+
+    const [orders, customRequests] = await Promise.all([
+      Order.find({ phone: phoneRegex })
+        .select('customerName productName quantity totalPrice status createdAt updatedAt')
+        .sort({ createdAt: -1 }),
+      CustomRequest.find({ phone: phoneRegex })
+        .select('name occasion budget preferredColors status createdAt updatedAt')
+        .sort({ createdAt: -1 })
+    ]);
+
+    res.status(200).json({
+      success: true,
+      orders,
+      customRequests
     });
   } catch (error) {
     next(error);
@@ -109,6 +145,7 @@ const deleteOrder = async (req, res, next) => {
 
 module.exports = {
   createOrder,
+  trackOrdersByPhone,
   getOrders,
   updateOrderStatus,
   deleteOrder
