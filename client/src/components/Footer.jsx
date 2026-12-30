@@ -82,7 +82,7 @@ export default function Footer() {
                 Manage inventory, upload new bouquet photos, and process customer orders.
               </p>
               <a
-                href="http://localhost:5174"
+                href="https://aryas-petals-c1og.vercel.app/admin/login"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-blush-300 hover:text-blush-200 pt-1"
