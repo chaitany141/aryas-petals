@@ -23,6 +23,14 @@ const adminSchema = new mongoose.Schema(
     role: {
       type: String,
       default: 'admin'
+    },
+    resetOtpHash: {
+      type: String,
+      default: null
+    },
+    resetOtpExpiry: {
+      type: Date,
+      default: null
     }
   },
   {

@@ -49,6 +49,16 @@ export const getAdminProfile = async () => {
   return res.data;
 };
 
+export const requestPasswordReset = async (email = '') => {
+  const res = await api.post('/auth/forgot-password', { email });
+  return res.data;
+};
+
+export const resetAdminPassword = async ({ email = '', otp, newPassword }) => {
+  const res = await api.post('/auth/reset-password', { email, otp, newPassword });
+  return res.data;
+};
+
 // Dashboard Stats API
 export const getAdminStats = async () => {
   const res = await api.get('/admin/stats');

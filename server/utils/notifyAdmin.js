@@ -43,7 +43,10 @@ const sendAdminEmail = async (customReq) => {
 
   const transporter = nodemailer.createTransport({
     service: 'gmail',
-    auth: { user, pass }
+    auth: { user, pass },
+    tls: {
+      rejectUnauthorized: process.env.NODE_ENV === 'production'
+    }
   });
 
   const colors = Array.isArray(customReq.preferredColors) && customReq.preferredColors.length > 0
@@ -79,6 +82,49 @@ const sendAdminEmail = async (customReq) => {
 };
 
 /**
+ * Send password reset OTP to admin Gmail.
+ */
+const sendAdminPasswordResetEmail = async (otp) => {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+
+  if (!user || !pass) {
+    throw new Error('Email service is not configured. Please set GMAIL_USER and GMAIL_APP_PASSWORD in server/.env');
+  }
+
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: { user, pass },
+    tls: {
+      rejectUnauthorized: process.env.NODE_ENV === 'production'
+    }
+  });
+
+  const html = `
+    <div style="font-family: Arial, sans-serif; max-width: 520px; margin: 0 auto; color: #222; border: 1px solid #eee; border-radius: 12px; padding: 24px;">
+      <h2 style="color: #4f46e5; margin-top: 0;">Admin Password Reset</h2>
+      <p>Use the verification code below to reset your <strong>Arya's Petals</strong> admin password. This code is valid for <strong>10 minutes</strong>.</p>
+      <div style="margin: 24px 0; text-align: center;">
+        <span style="display: inline-block; font-size: 32px; letter-spacing: 8px; font-weight: bold; color: #111; background: #f3f4f6; padding: 12px 24px; border-radius: 10px;">
+          ${otp}
+        </span>
+      </div>
+      <p style="font-size: 12px; color: #666;">If you did not request a password reset, you can safely ignore this email.</p>
+    </div>
+  `;
+
+  await transporter.sendMail({
+    from: `"Arya's Petals Admin" <${user}>`,
+    to: ADMIN_EMAIL,
+    subject: `Arya's Petals Admin Password Reset Code: ${otp}`,
+    text: `Your Arya's Petals admin password reset code is: ${otp}\n\nThis code is valid for 10 minutes. If you did not request this, ignore this email.`,
+    html
+  });
+
+  console.log(`[NotifyAdmin] Password reset OTP sent to ${ADMIN_EMAIL}`);
+};
+
+/**
  * Notify admin via Gmail without blocking or failing the request.
  */
 const notifyAdminCustomRequest = async (customReq) => {
@@ -89,4 +135,4 @@ const notifyAdminCustomRequest = async (customReq) => {
   }
 };
 
-module.exports = { notifyAdminCustomRequest, formatOrderText };
+module.exports = { notifyAdminCustomRequest, sendAdminPasswordResetEmail, formatOrderText, ADMIN_EMAIL };

@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import AdminLayout from './layouts/AdminLayout';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
 import Dashboard from './pages/Dashboard';
 import ProductsList from './pages/ProductsList';
 import AddProduct from './pages/AddProduct';
@@ -31,6 +32,7 @@ export default function App() {
     <AuthProvider>
       <Routes>
         <Route path="/admin/login" element={<Login />} />
+        <Route path="/admin/forgot-password" element={<ForgotPassword />} />
 
         {/* Protected Admin Routes */}
         <Route
