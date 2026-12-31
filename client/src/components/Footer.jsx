@@ -25,13 +25,13 @@ export default function Footer() {
             </p>
 
             <div className="flex items-center gap-3 pt-2 text-gray-400">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-charcoal-800 hover:text-blush-300 hover:bg-charcoal-700 transition-colors">
+              <a href="https://www.instagram.com/aara_artisan/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-charcoal-800 hover:text-blush-300 hover:bg-charcoal-700 transition-colors">
                 <Instagram className="w-4 h-4" />
               </a>
               <a href="mailto:hello@aryablooms.com" className="p-2 rounded-full bg-charcoal-800 hover:text-blush-300 hover:bg-charcoal-700 transition-colors">
                 <Mail className="w-4 h-4" />
               </a>
-              <a href="tel:+919876543210" className="p-2 rounded-full bg-charcoal-800 hover:text-blush-300 hover:bg-charcoal-700 transition-colors">
+              <a href="tel:+91 84688 90614" className="p-2 rounded-full bg-charcoal-800 hover:text-blush-300 hover:bg-charcoal-700 transition-colors">
                 <Phone className="w-4 h-4" />
               </a>
             </div>

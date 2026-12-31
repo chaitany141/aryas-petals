@@ -24,6 +24,28 @@ export default function OrderModal({ product, onClose }) {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const buildWhatsAppUrl = (order) => {
+    const giftNoteLine = order.customMessage ? `\nGift Note: ${order.customMessage}` : '';
+    const message = [
+      `Hi! I'd like to place an order for ${product.name}.`,
+      ``,
+      `Order Details:`,
+      `• Name: ${order.customerName}`,
+      `• Phone/WhatsApp: ${order.phone}`,
+      `• Email: ${order.email}`,
+      `• Product: ${product.name}`,
+      `• Quantity: ${order.quantity}`,
+      `• Total Amount: ₹${(order.totalPrice || totalPrice).toLocaleString('en-IN')}`,
+      ``,
+      `Delivery Address:`,
+      `${order.deliveryAddress}${giftNoteLine}`,
+      ``,
+      `Please confirm my order and let me know the payment and delivery details. Thank you!`
+    ].join('\n');
+
+    return `https://wa.me/918468890614?text=${encodeURIComponent(message)}`;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.customerName || !formData.phone || !formData.email || !formData.deliveryAddress) {
@@ -46,6 +68,7 @@ export default function OrderModal({ product, onClose }) {
 
       if (res.success) {
         setSubmittedOrder(res.order);
+        window.open(buildWhatsAppUrl(res.order), '_blank', 'noopener,noreferrer');
       }
     } catch (err) {
       console.error('[Order Submit Error]:', err);
@@ -108,12 +131,22 @@ export default function OrderModal({ product, onClose }) {
                 </div>
               </div>
 
-              <button
-                onClick={onClose}
-                className="mt-6 w-full py-3.5 rounded-full bg-charcoal-900 text-white font-semibold text-xs uppercase tracking-wider hover:bg-blush-400 transition-colors"
-              >
-                Done
-              </button>
+              <div className="flex flex-col sm:flex-row gap-3 mt-6">
+                <a
+                  href={buildWhatsAppUrl(submittedOrder)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3.5 rounded-full bg-green-600 text-white font-semibold text-xs uppercase tracking-wider hover:bg-green-700 transition-colors text-center"
+                >
+                  Send Order on WhatsApp
+                </a>
+                <button
+                  onClick={onClose}
+                  className="w-full py-3.5 rounded-full bg-charcoal-900 text-white font-semibold text-xs uppercase tracking-wider hover:bg-blush-400 transition-colors"
+                >
+                  Done
+                </button>
+              </div>
             </div>
           ) : (
             /* Order Form */
@@ -164,7 +197,7 @@ export default function OrderModal({ product, onClose }) {
                     value={formData.phone}
                     onChange={handleChange}
                     required
-                    placeholder="+91 98765 43210"
+                    placeholder="+91 84688 90614"
                     className="w-full px-4 py-2.5 rounded-xl border border-cream-300 bg-cream-50 text-sm focus:outline-none focus:border-blush-400"
                   />
                 </div>
