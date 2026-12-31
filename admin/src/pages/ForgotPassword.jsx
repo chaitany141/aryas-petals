@@ -104,7 +104,7 @@ export default function ForgotPassword() {
           <form onSubmit={handleSendOtp} className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Admin Email (Optional)
+                Admin Email
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -116,9 +116,6 @@ export default function ForgotPassword() {
                   className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-900 focus:outline-none focus:border-indigo-600 focus:bg-white transition-all"
                 />
               </div>
-              <p className="text-[11px] text-slate-400 mt-1.5">
-                Verification code is always sent to chaitanyapawar42244@gmail.com.
-              </p>
             </div>
 
             <button
